@@ -81,7 +81,7 @@ h2,h3,p{margin:0}h2{font-weight:550;letter-spacing:-.45px;font-size:18px}
 h3{font-weight:550;font-size:14px}p,small,label,summary{color:var(--grey);font-size:13px}
 small{display:block;font-weight:400;line-height:1.45}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-.eyebrow{color:var(--muted);font-size:12px;margin:16px 0 6px 6px;font-weight:500;letter-spacing:.3px}
+
 .fill{flex:1;min-width:0}
 .rowBtn{width:100%}.rowBtn .face{justify-content:flex-start;gap:12px}
 .rowBtn svg{color:var(--grey);width:18px}
@@ -92,10 +92,10 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .sceneRow.hot:not([aria-checked=true]) .face{background:#252a31}
 #sceneFocus{position:sticky;top:60px;background:#181b21;z-index:2;padding-bottom:8px;border-bottom:1px solid var(--line)}
 #mini{width:100%;height:124px;border-radius:12px;display:block;background:#090b10}
-#prompt{min-height:38px}
+
 #sceneItems{display:grid;gap:2px}
 #sceneItems button{scroll-margin-top:294px;scroll-margin-bottom:12px}
-#sceneItems .eyebrow{margin-top:10px}
+
 #favourite[aria-pressed=true] svg{fill:var(--gold)}
 #panel .hero{display:flex;align-items:center;gap:16px;padding:12px 4px 20px}
 .hero h2{overflow-wrap:anywhere}
@@ -236,8 +236,8 @@ body:has(#panel.open) #notice:not(.error){display:none}
 #actions #save,#extras,#zoom :is(#in,#fit,#out,hr){display:none}
 #zoom,#rail{top:50%;padding:5px;gap:4px}
 #dock{padding:5px}
-#panel .toolHead{font-size:12px;letter-spacing:.035em;font-weight:550;color:#b1b6bf;padding:14px 10px 6px;margin:0}
-#panel .rowBtn+.toolHead{border-top:1px solid #ffffff16;margin-top:8px}
+
+
 #panel.inspect.peek{padding:4px 12px 12px;max-height:none;overflow:hidden}
 #panel.peek>:is(.hero,#basic,details,hr,.rowBtn),#panel.peek #insPlay{display:none}
 #panel.peek .head{min-height:44px;margin:0 -4px 0 2px}
@@ -284,7 +284,7 @@ body:has(#panel.open.peek) footer{visibility:visible}
 .lesson{display:grid;color:var(--grey);padding:18px;gap:6px;line-height:1.42}
 .lesson strong{display:flex;align-items:center;justify-content:space-between;font-size:18px;letter-spacing:-.45px;color:var(--ink)}
 .lesson strong svg{color:var(--gold);transition:transform .2s var(--ease)}.lessonBtn:hover svg{transform:translateX(3px)}
-:is(.lesson,#labBar,.runName) .eyebrow{margin:0;font:11px var(--mono);text-transform:uppercase;letter-spacing:1.1px;color:var(--gold)}
+
 #historyDock,#labBar{left:50%;transform:translateX(-50%);bottom:var(--bottom);width:min(728px,100vw - 24px);padding:10px 18px 15px}
 .playHeader,.replayRow,.runner,.knob,#historyEnd,#labTop{display:flex;align-items:center;gap:5px}
 .flexGap{flex:1}
@@ -412,6 +412,145 @@ input[type=range]::-moz-range-track{background:#414854;height:4px}input[type=ran
  .outcome{animation:appear .26s var(--ease)}
  .runName b{animation:appear .2s var(--ease)}
 }
+
+
+
+/* Keep the sky clear at rest. */
+:root{--ink:#efece6;--gold:#ffd092;--grey:#afb4bc;--line:#b0bfd31e;--surface:#12151af5}
+#observatory .bar,#labBar,#historyDock,#compareRead,#sheet,#panel{
+ background:var(--surface);border-color:#c0d0eb20;box-shadow:0 8px 30px #0003
+}
+#observatory :is(#brand .bar,#actions,#labTop .bar,#extras){background:transparent;box-shadow:none;border-color:transparent;padding-inline:0}
+#observatory #brand .bar{gap:5px}
+#brand .word{margin-right:9px;letter-spacing:-.5px;font-weight:500}
+#scene .face{gap:9px;padding:0 9px}
+#scene svg:first-child{display:none}
+#experimentsBtn svg,#exhibit svg:first-child,#historyBtn .face{color:inherit}
+#actions button,#zoom button,#leaveLab,#labMenu{color:#c4c8cf}
+#observatory #rail{background:#11151bbd;border-radius:17px}
+#observatory #zoom{background:#11151bbd}
+#observatory #rail:after{width:2px;left:4px;border-radius:2px}
+#observatory #rail .face{background:none;box-shadow:none}
+#rail .bodyBtn[aria-checked=true] .planet{transform:scale(1.14)}
+#rail .bodyBtn[aria-checked=false]:not(:hover) .planet{opacity:.85}
+#rail .bodyBtn .planet{transition:transform .18s var(--ease),opacity .2s}
+#observatory #dock{border-radius:17px;background:#12151af5}
+#observatory #dock .face,#labBar .runner button .face{font-variant-numeric:tabular-nums}
+#observatory button[aria-pressed=true]:not(.rowBtn):not(.primary) .face{color:var(--gold);background:#ffc1710c;box-shadow:none}
+#observatory button[aria-pressed=true]:not(.rowBtn):not(.primary):after{height:1.5px;bottom:4px;left:calc(50% - 7px);width:14px}
+#observatory button[aria-pressed=true]:not(.rowBtn):hover .face{background:#ffc17118}
+#observatory #stats{font:12px var(--mono);color:#919ba8}
+#stats span+span:before{border-color:#c0c9d638}
+#notice:not(.error){padding:9px 16px;color:#e0e2e5}
+#panel,#sheet,#labBar,#historyDock{border-radius:16px}
+#panel .rowBtn .end{display:flex;align-items:center;gap:7px}
+#panel .rowBtn#label .end{color:var(--grey);font-size:13px}
+#label .end svg{width:13px}
+#panel .sceneRow .face{gap:9px}
+#sceneItems .memoryIcon{display:flex;align-items:center}
+#sceneItems .memoryIcon svg{width:15px;height:15px}
+#panel.inspect .head h2{display:flex;gap:10px;align-items:center;min-width:0;letter-spacing:-.2px}
+#panel.inspect .head h2 img{object-fit:contain;flex-shrink:0}
+#panel.inspect .head h2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel.inspect .head{gap:4px}
+#panel #basic{margin-top:8px}
+#panel.tools hr{margin:6px 10px}
+#panel.help details{margin:0}
+#sheet.gallery{width:min(530px,100vw - 28px);padding:20px}
+#sheet.gallery .sheetTitle{padding-left:8px}
+#sheet.gallery h2{font-size:21px;font-weight:550}
+#sheet.gallery .cards{display:flex;flex-direction:column;gap:0;margin:12px 0 -7px}
+#sheet.gallery .lessonBtn{border-radius:10px;overflow:visible;display:grid}
+#sheet.gallery .lessonBtn .face{display:grid;grid-template-columns:30% 1fr 22px;align-items:center;gap:20px;padding:15px 9px;border:0;background:transparent}
+#sheet.gallery .lessonBtn+.lessonBtn:before{content:"";position:absolute;left:10px;right:10px;top:0;height:1px;background:var(--line)}
+#sheet.gallery .lessonBtn canvas{width:100%;height:auto;aspect-ratio:1.84;object-fit:cover;border-radius:7px;background:radial-gradient(ellipse at 50% 50%,#1a222e,#0a0d11 90%)}
+#sheet.gallery .lesson{padding:0;gap:4px;letter-spacing:0;font-size:13px;font-weight:400;line-height:1.45;color:#a9afba}
+#sheet.gallery .lesson strong{font-size:17px;letter-spacing:-.28px;font-weight:550}
+#sheet.gallery .lessonBtn svg{color:#9ea8b5;width:18px;transition:color 160ms,transform 160ms var(--ease)}
+#sheet.gallery .lessonBtn:enabled:is(:hover,:focus-visible) .face{background:#c2d5ed09}
+#sheet.gallery .lessonBtn:enabled:is(:hover,:focus-visible) svg{color:var(--gold);transform:translateX(3px)}
+#sheet.gallery .lessonBtn:active .face{background:#c2d5ed12;transform:scale(.986)}
+#sheet.gallery .lessonBtn:is(:hover,:focus-visible) canvas{transform:scale(1.024)}
+#labTop .runName b{font-size:18px;font-weight:500;letter-spacing:-.28px}
+#labBar{width:min(484px,100vw - 24px);padding:16px 18px}
+#labBar.run{width:min(520px,100vw - 24px)}
+#labBar .goal{min-height:24px;font-size:16px;font-weight:500}
+#labBar .goal code{color:var(--grey)}
+#labBar .knob{margin-top:12px}
+#labBar #valueHint{font:13px var(--mono);color:#a4adb8}
+#labBar #valueHint.error{color:#ffb098;font:13px 'Segoe UI',sans-serif}
+#labBar #velocity{color:var(--gold)}
+#labBar .knob button:not(:disabled) .face{box-shadow:none;background:#ffffff08}
+#labBar .knob button:enabled:is(:hover,:focus-visible) .face{background:#ffffff13}
+#labBar .knob button:active:enabled .face{background:#ffffff1c}
+#labBar .outRow{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#labBar .outRow .outcome{font-weight:520;font-size:23px;margin:0;line-height:1.35;letter-spacing:-.5px}
+#labBar .outRow span{font:14px var(--mono);color:#c8cfd8}
+#labBar.result{width:min(428px,100vw - 24px)}
+#labBar .runner{gap:4px}
+#labBar .runner span.flexGap{display:flex}
+#labBar .runner .secondary .face{background:#ffffff0a;box-shadow:none}
+#labBar .runner .secondary:hover .face{background:#ffffff15}
+#labBar #labReading{font-weight:500;font-size:16px}
+#compareRead{gap:14px;padding:8px 14px}
+#compareRead>div.reading{display:flex;align-items:center;gap:8px}
+#compareRead>div.reading+.reading{padding-left:12px}
+#compareRead i{height:0;width:16px;border-top:2px solid #c5dbec}
+#compareRead .past i{border-top:2px dotted #a7b2c1}
+#compareRead .reading span{color:var(--grey);font-size:13px}
+#compareRead code{font-size:13px;color:var(--ink)}
+#historyDock .playHeader b{font-weight:500}
+#historyDock #passNote{font-size:13px}
+#sheet #goTime input{margin-top:8px}
+#sheet .symbol{display:block}
+#sheet .optionLine{margin:4px 0 10px}
+#sheet .metrics code{white-space:normal}
+@media(max-width:740px){
+ #labBar{padding:13px}
+ #labBar .knob .face{font-size:12px}
+ #labBar .outRow .outcome{font-size:20px}
+ #labBar .outRow span{font-size:13px}
+ #labBar .runner{gap:1px}
+ #labBar .runner button .face{padding-inline:5px}
+ #labBar .goal{font-size:15px}
+ #labBar #valueHint{font-size:11px}
+ #compareRead{gap:4px;padding:9px 14px;flex-direction:column;align-items:stretch}
+ #compareRead>div.reading+.reading{padding-left:0;border:0}
+ #compareRead .reading code{margin-left:auto}
+ #linkPass{display:none}
+ .runName b{font-size:16px}
+}
+@media(max-width:520px){
+ #sheet.gallery{padding:14px}
+ #sheet.gallery .lessonBtn .face{grid-template-columns:30% minmax(0,1fr) 16px;gap:12px;padding:14px 5px}
+ #sheet.gallery .lessonBtn canvas{aspect-ratio:1.23;height:74px}
+ #sheet.gallery .lessonBtn .lesson strong{font-size:16px}
+ #sheet.gallery .lesson span{font-size:12px}
+ #sheet.gallery .lessonBtn .face>svg{width:16px}
+ #labBar .runner .face{font-size:13px}
+}
+@media(max-width:370px){
+ #labBar,#labBar.run,#labBar.result{width:calc(100vw - 12px);padding:10px}
+ #labBar .knob .face{font-size:11px}
+ #labBar .outRow .outcome{font-size:18px}
+ #labBar .outRow span{font-size:12px}
+ #labBar .runner button .face{padding-inline:4px;font-size:12px}
+ #labBar .runner .primary .face{padding-inline:10px}
+ #labBar .goal{font-size:14px}
+ #sheet.gallery{padding:12px}
+ #sheet.gallery .lessonBtn .face{grid-template-columns:29% minmax(0,1fr) 14px;gap:9px}
+ #sheet.gallery .lessonBtn canvas{height:68px}
+}
+@media(max-height:580px) and (min-width:631px){
+ #labBar,#labBar.result,#labBar.run{width:320px;padding:12px}
+ #labBar .runner{gap:1px}
+ #labBar .runner .face{font-size:12px;padding-inline:4px}
+ #labBar #valueHint{font-size:11px}
+ #labBar .outRow .outcome{font-size:19px}
+ #labBar .outRow span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#observatory #rail .planet,#sheet.gallery .lessonBtn svg{transition:none}}
+
 
 </style></head>
 <body>
@@ -1807,7 +1946,7 @@ const sky=$('sky'),c=sky.getContext('2d'),panel=$('panel'),audio=new OrbitAudio(
 audio.muted=true
 const mobile=matchMedia('(max-width:680px),(max-height:580px)'),short=()=>innerHeight<=580
 let w,h,scale,bg,sim,scene,kind='rocky',paused=reduce.matches,speed=1,time=0,acc=0,trail='Standard',labels=true,assist=false,spin=1,pan=false
-let cam='System',cx=0,yy=0,z=1,follow=null,pair=[],previous=null,travel=null,selected=null,page='',anchor=null,historyStack=[],draft=null,drag=null,pointers=new Map(),retry=null,reference=null,hover=null,fx=[],hint=true,toastTimer,oldFrame=null
+let cam='System',cx=0,yy=0,z=1,follow=null,pair=[],previous=null,travel=null,selected=null,page='',anchor=null,historyStack=[],draft=null,drag=null,pointers=new Map(),retry=null,reference=null,hover=null,fx=[],hint=false,toastTimer,oldFrame=null
 const desc=id=>SCENARIOS.find(s=>s.id===id),body=id=>sim.bodies.find(b=>b.id===id),title=b=>b.name||dancer(b)||(b.tag==='comet'?'Comet':presetOf(b.kind).label),fmt=(v,n=2)=>Number.isFinite(v)?Number(v.toFixed(n)).toString():'Unavailable'
 const X=x=>w/2+(x-cx)*z,Y=y=>h/2+(y-yy)*z,world=(x,y)=>({x:cx+(x-w/2)/z,y:yy+(y-h/2)/z}),R=b=>Math.max(b.kind==='dust'?2.6:3.6,b.radius*z,Math.min(b.radius*.92,w/27,h/32)*(b.kind==="giant"?.89:1))
 function notify(msg,err=false){
@@ -1994,7 +2133,7 @@ function forecast(b){
  return {pts,near,hit,origin,color,label,approximate,duration:count*dt,relative:r.speed,attractor:primary(origin)}
 }
 function makeDraft(x,y,b=null,edit=false){
- if(!b&&sim.bodies.length>=MAX_BODIES){notify('72 bodies in use. Remove one before launching.',true);return false}
+ if(!b&&sim.bodies.length>=MAX_BODIES){notify('Limit reached. Remove a body to launch another.',true);return false}
  let p=presetOf(kind),spec=b?{...b,trail:[]}:{x,y,vx:0,vy:0,kind,mass:p.mass,radius:p.radius,color:p.color}
  draft={spec,edit,pre:snapshot(),assisted:assist&&!b,dir:spin,precision:false}
  travel=null;hover=null;hint=false;refresh();sync();return true
@@ -2044,7 +2183,7 @@ function commit(){
  if(!d.edit&&!d.branch){retry={pre:d.pre,spec:structuredClone(s),id:b.id,assisted:d.assisted,dir:d.dir};reference={...d.path,t:performance.now()}}
  fx.push({type:'launch',t:performance.now(),x:b.x,y:b.y})
  draft=null;drag=null;pointers.clear();closePanel();hint=false;sync()
- if(d.branch)notify('Branch started · Undo to return');else if(d.edit)inspect(b.id)
+ if(d.branch)notify('Branch started');else if(d.edit)inspect(b.id)
 }
 function again(){
  if(!retry)return
@@ -2065,7 +2204,7 @@ function resize(){
   let x=rand()*w,y=h*(.8-.59*x/w+(rand()-.5)*.48),r=(.1+.42*rand())*Math.min(w,h),gr=g.createRadialGradient(x,y,0,x,y,r)
   gr.addColorStop(0,i%4?'#32476507':'#69462808');gr.addColorStop(1,'#080a0e00');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)
  }
- for(let i=0;i<w*h/360;i++){
+ for(let i=0;i<w*h/470;i++){
   let x=rand()*w,y=rand()*h,r=.23+rand()**9*1.04,s=rand(),col=s<.22?'#ffd8a4':s<.5?'#accfff':'#e8f2ff'
   g.fillStyle=col;g.globalAlpha=(.14+rand()*.56)*Math.min(1,r+.1);g.beginPath();g.arc(x,y,r,0,7);g.fill()
   if(r>1.18){let p=g.createRadialGradient(x,y,0,x,y,5);p.addColorStop(0,col+'45');p.addColorStop(1,col+'00');g.fillStyle=p;g.fillRect(x-5,y-5,10,10)}
@@ -2133,6 +2272,29 @@ function lit(b,r,stars){
  g.putImageData(im,0,0)
  if(shades.size>=96)shades.delete(shades.keys().next().value)
  shades.set(key,el);return el
+}
+let nameMode='auto',peekId=null,peekStart=0,peekDirty=false
+try{let saved=localStorage.getItem('orbital-body-names');if(['all','off','auto'].includes(saved))nameMode=saved}catch{}
+function chooseNames(next){
+ nameMode=next;peekId=null;lastPaint=''
+ try{localStorage.setItem('orbital-body-names',next)}catch{}
+}
+function hoverBody(now,occupied,clean){
+ const b=hover&&!modalBox.open&&!page&&!draft&&!drag&&!pan&&!clean?hitList(hover.x,hover.y)[0]:null
+ const id=b?.id??null
+ if(id!==peekId){peekId=id;peekStart=now}
+ peekDirty=false
+ if(!b)return
+ const age=now-peekStart
+ const alpha=reduce.matches?1:clamp((age-85)/110,0,1)
+ peekDirty=alpha<1
+ if(!alpha)return
+ c.save()
+ c.globalAlpha=alpha
+ let x=X(b.x),y=Y(b.y),r=R(b)
+ if(b.id!==selected&&b.id!==follow)ring(c,x,y,r+5,'#f6dfb5b0',1)
+ if(nameMode==='auto')annotation(b,occupied)
+ c.restore()
 }
 function annotation(b,occupied){
  let x=X(b.x),y=Y(b.y),r=R(b),s=title(b),q=12
@@ -2211,13 +2373,13 @@ function dimension(occupied,a){
   for(let f of [0,l])line(c,x+u*f-v*4,y+v*f+u*4,x+u*f+v*4,y+v*f-u*4,'#ffda9e')
  }
  let midX=x+u*l/2,midY=y+v*l/2
- if((paused||trail==='Precision')&&page!=='inspect'){
+ if((paused||trail==='Precision')&&page!=='inspect'&&!(challenge&&browse&&prior?.visible)){
   for(let dir of [-88,88,-130,130,-170,170]){
    let tx=midX-v*dir,ty=midY+u*dir
    if(tx<a.l+48||tx>a.r-48||ty<a.t+22||ty>a.b-22||occupied.some(([x,y,r])=>hyp(x-tx,y-ty)<r+50))continue
    line(c,midX,midY,tx,ty-Math.sign(ty-midY)*22,'#ffda9e91')
    c.textAlign='center';c.fillStyle='#ffda9e';c.font='500 18px "Segoe UI"';c.fillText(fmt(gap,gap<1?3:2)+' u',tx,ty)
-   c.fillStyle='#c4cbd5';c.font='12px "Segoe UI"';c.fillText('Surface gap',tx,ty+16);occupied.push([tx,ty,48,22]);break
+   c.fillStyle='#c4cbd5';c.font='12px "Segoe UI"';c.fillText('Gap',tx,ty+16);occupied.push([tx,ty,48,22]);break
   }
  }
  c.restore()
@@ -2242,8 +2404,8 @@ function draw(){
   globeAt(c,b,x,y,r,stars)
   if(!clean&&(selected===b.id||follow===b.id))ring(c,x,y,r+6,'#ffca82')
  }
- if(!clean&&!draft&&(!challenge||browse||challenge.phase==='run'||challenge.summary?.reason==='pass')&&cam==='Encounter'&&pair.length===2&&(page==='inspect'||trail==='Precision'||paused))dimension(occupied,a)
- if(labels&&!clean){
+ if(!clean&&!draft&&(!challenge||browse)&&cam==='Encounter'&&pair.length===2&&(page==='inspect'||trail==='Precision'||paused))dimension(occupied,a)
+ if(nameMode==='all'&&!clean&&!draft){
   let rank=b=>(b.id===selected?5000:b.id===follow?4000:pair.includes(b.id)?3000:0)+R(b)
   let count=0,seen=new Set()
   for(let b of [...bs].sort((a,b)=>rank(b)-rank(a))){
@@ -2253,11 +2415,7 @@ function draw(){
   }
  }
  if(draft)paintDraft()
- else if(!challenge&&!browse&&hover&&!pan&&!page&&!clean&&!drag){
-  let b=hitList(hover.x,hover.y)[0]
-  if(b)reticle(X(b.x),Y(b.y),R(b))
-  else{let p=presetOf(kind);c.globalAlpha=.46;globeAt(c,{kind},hover.x,hover.y,R(p));c.globalAlpha=.9;reticle(hover.x,hover.y,R(p));c.globalAlpha=1}
- }
+ hoverBody(now,occupied,clean)
  fx=fx.filter(f=>{
   let launch=f.type==='launch',t=(now-f.t)/(launch?160:550);if(t>=1)return false
   let x=X(f.x),y=Y(f.y);c.globalAlpha=1-t;ring(c,x,y,reduce.matches?14:8+21*t,launch?'#ffca82':'#fff1d5',1.5)
@@ -2280,8 +2438,8 @@ function tick(now){
  if(now-lastSpeed>=1200){realSpeed=integrated*1000/(now-lastSpeed);integrated=0;lastSpeed=now}
  if(draft?.pending)refresh()
  camera()
- let key=[time,cx,yy,z,cam,selected,page,kind,labels,trail,hover?.x,hover?.y,pan,document.body.className,sim.bodies.length].join('|')
- if(!paused||draft||fx.length||reference||oldFrame||key!==lastPaint||tick.model!==sim){
+ let key=[time,cx,yy,z,cam,selected,page,kind,labels,trail,hover?.x,hover?.y,pan,modalBox.open,nameMode,document.body.className,sim.bodies.length].join('|')
+ if(peekDirty||!paused||draft||fx.length||reference||oldFrame||key!==lastPaint||tick.model!==sim){
   draw();tick.model=sim;lastPaint=fx.length||reference||oldFrame||draft||tick.animating?'':key;tick.animating=!!(fx.length||reference||oldFrame)
  }
  requestAnimationFrame(tick)
@@ -2293,7 +2451,6 @@ const row=(id,n,k='',end='',cl='')=>B(id,n,k,'<span class="fill">'+esc(n)+'</spa
 const check=v=>v?'<span class="end">'+icon('check')+'</span>':''
 const metrics=pairs=>pairs.map(([n,v])=>'<div><span>'+esc(n)+'</span><code>'+esc(v)+'</code></div>').join('')
 const sections=[['Start here','system binary moons'],['Orbital choreography','eight resonance pinwheel pulse'],['Close encounters','assist comet trinity'],['Many-body systems','swarm halo disk'],['Equilibrium','trojan']]
-const prompts={system:'Watch the moon stay close to the giant as both orbit the star.',binary:'Find the point between the stars that both orbit.',moons:'Compare the time each moon takes to circle the giant.',eight:'Three bodies trace the same path without colliding.',resonance:'Count two inner orbits for each outer revolution.',pinwheel:'Nudge a giant and watch the symmetry change.',pulse:'Watch the two stars speed up as they draw together.',assist:'Follow a comet through a close encounter with a moving giant.',comet:'Watch the comet accelerate as it dives toward the star.',trinity:'Disturb the inner pair and watch the outer orbit respond.',swarm:'Compare the speeds of the inner and outer bodies.',halo:'Follow the dust as it moves around the star.',disk:'Trace the nested ellipses in the disk.',trojan:'Watch the smaller worlds keep pace with the giant.'}
 let miniFrame=0,modal=false,prevFocus=null,panelTimer=0,previewId=null
 function closePanel(focus=true){
  if(!page)return
@@ -2314,7 +2471,7 @@ function position(){
   panel.style.bottom='var(--bottom)'
   if(short()&&w>680)panel.style[page==='scenes'?'left':'right']='max(12px, env(safe-area-inset-right))'
   else panel.style.left='12px'
-  if(page==='inspect'&&panel.classList.contains('peek')&&short()&&w>680){panel.classList.remove('peek');$('quickRead')?.remove();$('expandInfo')?.remove();panel.querySelector('.head h2').textContent='Inspector'}
+  if(page==='inspect'&&panel.classList.contains('peek')&&short()&&w>680){panel.classList.remove('peek');$('quickRead')?.remove();$('expandInfo')?.remove()}
   if(page==='inspect'&&panel.classList.contains('peek'))panel.style.bottom='calc(var(--bottom) + 66px)'
   if(page==='picker'&&!short()&&h>680)panel.style.bottom='calc(var(--bottom) + 62px)'
  }else{
@@ -2351,7 +2508,7 @@ function speeds(){
  bind('normal',()=>{speed=1;closePanel()})
 }
 function trails(){
- choice('trails','Trails',['Standard','Precision','Long exposure','Off'].map(v=>[v,v,'trail']),trail,v=>trail=v,mobile.matches?'trail':'trail','<hr><p>Precision adds direction marks. Long exposure keeps up to 1,800 points per body.</p>')
+ choice('trails','Trails',['Standard','Precision','Long exposure','Off'].map(v=>[v,v,'trail']),trail,v=>trail=v,'trail')
 }
 function picker(){
  show('picker','Launch body','<div role="radiogroup" aria-label="Body type">'+PRESETS.map((p,i)=>B('pick'+i,p.label,'',globe(p.id,26)+'<span class="fill">'+p.label+'</span><code>'+p.mass+'</code>'+check(p.id===kind),'rowBtn')).join('')+'</div><hr>'+row('typed','Precision launch','aim'),'picker')
@@ -2386,13 +2543,17 @@ let fav=[],recent=[]
 try{let a=JSON.parse(localStorage.getItem('orbital-ab-scenes'));fav=a.fav.filter(isScenario);recent=a.recent.filter(isScenario)}catch{}
 function savePrefs(){try{localStorage.setItem('orbital-ab-scenes',JSON.stringify({fav,recent}))}catch{notify('Scene preferences will last for this session.')}}
 function scenes(){
- let groups=[['Favourites',fav.join(' ')],['Recent',recent.filter(id=>!fav.includes(id)).join(' ')],...sections]
- let html='<div id="sceneFocus"><canvas id="mini" width="640" height="248" aria-label="Scene preview"></canvas><div class="line spread"><h3 id="name"></h3>'+B('favourite','Favourite','fav')+'</div><p id="prompt"></p></div><div id="sceneItems">'
- for(let [label,ids] of groups)if(ids)html+='<div class="eyebrow">'+label+'</div>'+ids.split(' ').map(id=>'<button class="sceneRow rowBtn" data-scene="'+id+'" aria-current="'+(scene===id)+'" aria-checked="'+(scene===id)+'" role="radio"><span class="face"><canvas width="124" height="76"></canvas>'+desc(id).label+check(scene===id)+'</span></button>').join('')
+ const order=[...new Set([...fav,...recent,...sections.flatMap(s=>s[1].split(' '))])].filter(id=>desc(id))
+ let html='<div id="sceneFocus"><canvas id="mini" width="640" height="248" aria-label="Scene preview"></canvas><div class="line spread"><h3 id="name"></h3>'+B('favourite','Favourite','fav')+'</div></div><div id="sceneItems" role="radiogroup" aria-label="Scenes">'
+ for(let id of order){
+  const favourite=fav.includes(id),seen=recent.includes(id),label=desc(id).label
+  const suffix=favourite?'Favourite':seen?'Recent':''
+  html+='<button class="sceneRow rowBtn" data-scene="'+id+'" aria-label="'+esc(label+(suffix?', '+suffix:''))+'" aria-current="'+(scene===id)+'" aria-checked="'+(scene===id)+'" role="radio"><span class="face"><canvas width="124" height="76"></canvas><span class="fill">'+esc(label)+'</span>'+(suffix?'<span class="memoryIcon">'+icon(favourite?'fav':'history')+'</span>':'')+check(scene===id)+'</span></button>'
+ }
  show('scenes','Scenes',row('exhibit',freeCopy?'Return to attempt':'Experiments','flask',icon('arrow'))+html+'</div>','scene')
  bind('exhibit',gallery)
  function highlight(id){
-  previewId=id;cancelAnimationFrame(miniFrame);mini($('mini'),id,true);$('name').textContent=desc(id).label;$('prompt').textContent=prompts[id];pressed('favourite',fav.includes(id))
+  previewId=id;cancelAnimationFrame(miniFrame);mini($('mini'),id,true);$('name').textContent=desc(id).label;pressed('favourite',fav.includes(id))
   all('.sceneRow').forEach(el=>el.classList.toggle('hot',el.dataset.scene===id))
  }
  let buttons=all('.sceneRow')
@@ -2413,10 +2574,11 @@ function inspect(id,reopen=false){
  let small=mobile.matches&&!(short()&&w>680)&&h>=480&&!reopen
  let b=body(id);if(!b)return
  selected=id;let au=primary(b)
- show('inspect','Inspector','<div class="hero">'+portrait(b,56)+'<div><h2 id="bodyTitle"></h2><small>'+presetOf(b.kind).label+' · #'+b.id+'</small></div></div><div class="metrics" id="basic"></div><div class="line">'+B('track','Follow','aim',follow===id?'Exit follow':'Follow','fill secondary')+B('edit','Edit body','pencil','Edit','fill secondary')+'</div><details id="details"><summary>Orbit estimates</summary><div class="metrics" id="orbital"></div><p>Two-body estimates at this instant. Other bodies and gravity softening can shift the orbit.</p></details><hr>'+row('adjust','Adjust velocity','launch')+row('double','Duplicate','copy')+row('remove','Remove body','trash','','danger'))
+ show('inspect',title(b),'<div class="metrics" id="basic"></div><div class="line">'+B('track','Follow','aim',follow===id?'Exit follow':'Follow','fill secondary')+B('edit','Edit body','pencil','Edit','fill secondary')+'</div><details id="details"><summary>Orbit estimates</summary><div class="metrics" id="orbital"></div><p>Assumes two bodies.</p></details><hr>'+row('adjust','Adjust velocity','launch')+row('double','Duplicate','copy')+row('remove','Remove body','trash','','danger'))
+ panel.querySelector('.head h2').innerHTML=portrait(b,32)+'<span id="bodyTitle">'+esc(title(b))+'</span>'
  if(small){
   panel.classList.add('peek')
-  panel.querySelector('.head h2').innerHTML=portrait(b,28)+'<span>'+esc(title(b))+'</span>'
+  panel.querySelector('.head h2 img')?.setAttribute('width','28')
   panel.querySelector('.head').insertAdjacentHTML('afterend','<div id="quickRead"></div>')
   $('edit').insertAdjacentHTML('afterend',B('expandInfo','Details','','Details'+icon('down'),'secondary fill'))
   bind('expandInfo',()=>inspect(id,true));position()
@@ -2428,7 +2590,7 @@ function inspect(id,reopen=false){
  bind('track',()=>{if(follow===id)exitCamera();else setCamera('Follow',id);inspect(id)})
  bind('edit',()=>numeric(body(id),true));bind('adjust',()=>numeric(body(id)))
  bind('double',()=>{let b=body(id);mark();let o=addBody(sim,{...b,x:b.x+b.radius*2+8,tag:''});o.name=(title(b)+' copy').slice(0,32);recordEdit('duplicate','Duplicated · '+title(o),o.id);if(cam==='Encounter')free();inspect(o.id)})
- bind('remove',()=>{mark();removeBody(sim,id);recordEdit("remove","Removed #"+id,id);closePanel();reconcile();if(cam==='Encounter')free();sync();notify('Body removed. Undo to restore.')})
+ bind('remove',()=>{mark();removeBody(sim,id);recordEdit("remove","Removed #"+id,id);closePanel();reconcile();if(cam==='Encounter')free();sync();notify('Body removed')})
  if(cam==='Encounter'||cam==='System'||cam==='Follow')camera(true)
  readouts()
 }
@@ -2443,7 +2605,7 @@ function readouts(){
    let html='<strong>'+text+'</strong><code>'+fmt(hyp(b.vx,b.vy),1)+' u/s</code>'
    if($('quickRead').innerHTML!==html)$('quickRead').innerHTML=html
   }
-  let vals=metrics([...(other?[['Surface gap',gap<0?'Overlapping':fmt(gap,gap<1?3:2)+' u']]:[]),['Mass',fmt(b.mass)],['Physical radius',fmt(b.radius)+' u'],['Speed',fmt(hyp(b.vx,b.vy))+' u/s'],['Position',fmt(b.x,1)+', '+fmt(b.y,1)+' u']])
+  let vals=metrics([...(other?[['Surface gap',gap<0?'Overlapping':fmt(gap,gap<1?3:2)+' u']]:[]),['Mass',fmt(b.mass)],['Radius',fmt(b.radius)+' u'],['Speed',fmt(hyp(b.vx,b.vy))+' u/s'],['Position',fmt(b.x,1)+', '+fmt(b.y,1)+' u']])
   if($('basic').innerHTML!==vals)$('basic').innerHTML=vals
   if($('details').open){let a=orbitData(b),html=a.length?metrics(a):'<small>No attractor available.</small>';if($('orbital').innerHTML!==html)$('orbital').innerHTML=html}
  }
@@ -2459,8 +2621,8 @@ function storage(){
   if(!raw){raw=localStorage.getItem(legacy);old=!!raw}
   if(raw){try{let s=JSON.parse(raw);if(valid(s))saved=s;else broken=true}catch{broken=true}}
  }catch{unavailable=true}
- let msg=unavailable?'Storage is unavailable. Allow site data and reopen this menu.':broken?'The saved snapshot is invalid. Your current scene is safe.':saved?(old?'Original snapshot · ':'')+desc(saved.scene).label+' · '+saved.sim.bodies.length+' bodies · '+fmt(saved.time)+' s':'No snapshot saved in this browser.'
- show('storage','Local snapshot','<p class="'+(broken||unavailable?'error':'')+'">'+msg+'</p><hr><div class="stack">'+row('storeNow',prior?'Replace snapshot':'Save snapshot','save')+row('restore','Restore snapshot','reset')+'</div><hr><p>One snapshot per browser location. History and experiment results last only for this session. Your original Orbital save stays separate.</p>','save')
+ let msg=unavailable?'Storage is unavailable. Allow site data and reopen this menu.':broken?'This snapshot cannot be opened.':saved?(old?'Original snapshot · ':'')+desc(saved.scene).label+' · '+saved.sim.bodies.length+' bodies · '+fmt(saved.time)+' s':'No snapshot yet.'
+ show('storage','Local snapshot','<p class="'+(broken||unavailable?'error':'')+'">'+msg+'</p><hr><div class="stack">'+row('storeNow',prior?'Replace snapshot':'Save snapshot','save')+row('restore','Restore snapshot','reset')+'</div><hr><p>Saves the scene only. History and scores reset on reload.</p>','save')
  $('restore').disabled=!saved;$('storeNow').disabled=unavailable
  bind('restore',()=>{mark();restore(saved,true);beginBook('Snapshot restored');notify('Snapshot restored')})
  let confirm=prior;bind('storeNow',()=>{if(confirm){confirm=false;face('storeNow','Confirm replacement');return}
@@ -2470,7 +2632,7 @@ function exportPNG(){
  closePanel();let b=$('camera');b.disabled=true;b.setAttribute('aria-busy','true')
  sky.toBlob(blob=>{b.disabled=false;b.removeAttribute('aria-busy')
  if(!blob)return notify('PNG failed. Try a smaller viewport.',true)
- let a=document.createElement('a');a.download='Orbital-'+scene+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);notify('PNG ready')})
+ let a=document.createElement('a');a.download='Orbital-'+scene+'.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);announce('PNG exported')})
 }
 function cameraMenu(){
  let b=sim.bodies[0]
@@ -2487,15 +2649,15 @@ function chooseBody(bs,fn=inspect,heading='Choose a body'){
  for(let b of bs)bind('choose'+b.id,()=>{closePanel();if(body(b.id))fn(b.id);else notify('This body has merged. Choose another.')})
 }
 function tools(){
- let rows=[['precision','Precision launch','aim',()=>numeric()],['twoTap','Launch in two taps','launch',()=>targetMode()],['bodies','Inspect a body','list',()=>chooseBody(sim.bodies)],['helpAssist','Orbit assist','orbit',()=>{assist=!assist;tools()},assist],['direction',spin>0?'Clockwise':'Counterclockwise','reverse',()=>{spin*=-1;tools()}],['collisions','Collisions · '+({merge:'Merge',bounce:'Bounce',ghost:'Pass through'})[sim.mode],'orbit',()=>choice('collision','Collisions',[['merge','Merge'],['bounce','Bounce'],['ghost','Pass through']],sim.mode,v=>{mark();sim.mode=v;recordEdit("mode","Collisions · "+v);if(cam==='Encounter')free()},'tools')],['label','Body labels','eye',()=>{labels=!labels;tools()},labels],['cameraList','Camera modes','fit',cameraMenu],['trailList','Trail style · '+trail,'trail',trails],['oneStep','Step one frame','step',step],['restart','Restart scene','reset',restart],['store','Save and restore','save',storage],['listen','Sound','sound',()=>{toggleAudio();tools()},!audio.muted],['png','Export PNG','camera',exportPNG],['clean','Hide controls','focus',clean],['manualGuide','Controls and shortcuts','help',help],['clear','Clear all bodies','trash',()=>{mark();clearBodies(sim);recordEdit("clear","Cleared scene");free();closePanel();sync();notify('Scene cleared. Undo to restore.')}]]
+ let rows=[['precision','Precision launch','aim',()=>numeric()],['twoTap','Launch in two taps','launch',()=>targetMode()],['bodies','Inspect a body','list',()=>chooseBody(sim.bodies)],['helpAssist','Orbit assist','orbit',()=>{assist=!assist;tools()},assist],['direction',spin>0?'Clockwise':'Counterclockwise','reverse',()=>{spin*=-1;tools()}],['collisions','Collisions · '+({merge:'Merge',bounce:'Bounce',ghost:'Pass through'})[sim.mode],'orbit',()=>choice('collision','Collisions',[['merge','Merge'],['bounce','Bounce'],['ghost','Pass through']],sim.mode,v=>{mark();sim.mode=v;recordEdit("mode","Collisions · "+v);if(cam==='Encounter')free()},'tools')],['label','Body names','eye',()=>choice('names','Body names',[['auto','On demand'],['all','Always'],['off','Off']],nameMode,chooseNames,'tools')],['cameraList','Camera modes','fit',cameraMenu],['trailList','Trail style · '+trail,'trail',trails],['oneStep','Step one frame','step',step],['restart','Restart scene','reset',restart],['store','Save and restore','save',storage],['listen','Sound','sound',()=>{toggleAudio();tools()},!audio.muted],['png','Export PNG','camera',exportPNG],['clean','Hide controls','focus',clean],['manualGuide','Controls and shortcuts','help',help],['clear','Clear all bodies','trash',()=>{mark();clearBodies(sim);recordEdit("clear","Cleared scene");free();closePanel();sync();notify('Scene cleared')}]]
  rows.splice(16,0,['shortcuts','Single-key shortcuts','help',()=>{shortcuts=!shortcuts;tools()},shortcuts])
- let groups={0:'Launch and inspect',5:'Simulation and view',9:'Playback',11:'Files and preferences',17:'Reset'}
- show('tools','Tools',rows.map(([id,n,k,fn,v],i)=>(groups[i]?'<h3 class="toolHead">'+groups[i]+'</h3>':'')+row(id,n,k,v===undefined?'':check(v),id==='clear'?'danger':'')).join(''),'tools')
+ let groups=[5,9,11,17]
+ show('tools','Tools',rows.map(([id,n,k,fn,v],i)=>(groups.includes(i)?'<hr>':'')+row(id,n,k,id==='label'?'<span class="end">'+({auto:'On demand',all:'Always',off:'Off'})[nameMode]+icon('down')+'</span>':v===undefined?'':check(v),id==='clear'?'danger':'')).join(''),'tools')
  for(let [id,n,k,fn,v] of rows){bind(id,fn);if(v!==undefined)pressed(id,v)}
  $('bodies').disabled=$('clear').disabled=!sim.bodies.length;$('precision').disabled=$('twoTap').disabled=sim.bodies.length>=72
 }
 function help(){
- show('help','Controls','<div class="stack"><p>Drag empty space to launch. Tap to place at rest with assist off. Select a body to inspect or drag it to change its velocity.</p><p>In Tools, choose Precision launch to type values or Launch in two taps to choose an origin and target. Positive y points down.</p><p>During aim use Shift for precision, the wheel for speed and arrows for direction. R reverses the vector. Release to commit.</p></div><hr><div class="metrics">'+metrics([['Play or pause','Space'],['Select body','1 to 7'],['Fit system','F'],['Zoom','+ / −'],['Pan','M or arrows'],['Trails','T'],['Focus mode','H'],['Undo','Ctrl / ⌘ Z'],['Cancel','Esc']])+'</div><p>The clock opens History. Use the arrow keys for single ticks, Page Up or Page Down for seconds, and Events to jump to a moment. Edit from here starts a new branch. Undo restores the old scene. Experiments keep your sandbox on hold.</p><p>Dotted lines trace a previous run. Solid lines show history, dashed lines show estimates. A ring marks the closest sampled approach to the attractor. A cross marks contact.</p>','help')
+ show('help','Controls','<p>Drag empty space to launch. Tap a body to inspect it, or drag it to change velocity.</p><div class="metrics">'+metrics([['Play or pause','Space'],['Body type','1 to 7'],['Fit view','F'],['Zoom','+ / −'],['Pan','M or arrows'],['Trails','T'],['Hide controls','H'],['Undo','Ctrl / ⌘ Z'],['Cancel','Esc']])+'</div><details><summary>Launch</summary><p>Use Shift to aim precisely, the wheel to change speed and R to reverse. For exact values, use Precision launch in Tools.</p></details><details><summary>History</summary><p>The clock opens the recording. Arrows move one tick. Page Up and Page Down move one second. Events accepts an exact time.</p><p>Choose Edit from here to branch. Undo restores the previous live scene.</p></details><details><summary>Trails and names</summary><p>Solid lines trace motion, dashes show a forecast and dots trace your last attempt. Precision shows direction marks. Long exposure keeps longer trails.</p><p>Point at a body or tap it for its name. Change Body names in Tools.</p></details>','help')
 }
 
 function numeric(b=null,edit=false){
@@ -2510,7 +2672,7 @@ function form(){
  show('form',d.branch?'New branch':d.back?'Retry launch':d.edit?'Edit body':b.id?'Adjust velocity':'Precision launch','<form class="stack" id="vector" novalidate><div class="line">'+globe(b.kind,30)+'<h3>'+esc(title(b))+'</h3></div>'+
  (d.edit?'<div class="line">'+field('name','Name',title(b))+field('mass','Mass',b.mass)+'</div>':'')+
  '<div class="line">'+field('x','Position X',b.x,b.id&&(!d.edit||!paused))+field('y','Position Y',b.y,b.id&&(!d.edit||!paused))+'</div>'+
- (b.id&&d.edit&&!paused?'<small>Pause before editing to move this body.</small>':'')+
+ (b.id&&d.edit&&!paused?'<small>Pause to edit position.</small>':'')+
  '<div class="line">'+field('vx','Velocity X · u/s',b.vx)+field('vy','Velocity Y · u/s',b.vy)+'</div><div class="line">'+B('circular','Circular estimate','orbit','Circular','secondary fill')+B('reverse','Reverse','reverse','Reverse','secondary fill')+'</div>'+
  '<div class="error" id="formError" role="alert"></div><div id="estimate"></div>'+
  (!d.edit&&!d.back&&!d.branch?row('tapTarget',b.id?'Choose target on sky':'Set origin and target','aim'):'')+
@@ -2843,7 +3005,7 @@ function listEvents(list=timeEvents(),expand=false){
   }else batches.push({...e,group:[e],tail:e.t})
  }
  list=batches
- popup('Events',`<div class="eyebrow">${book.truncated?'Latest events · ':''}${moment(book,earliest(book))} to ${moment(book,book.t)} s</div>`+
+ popup(book.truncated?'Recent events':'Events',
  eventOptions()+list.map((e,i)=>control('jump'+i,e.caption+' at '+moment(book,e.t)+' s','',`<i class="symbol ${e.kind}"></i><span class="fill">${esc(e.caption)}</span><code>${moment(book,e.t)} s</code>`,'rowBtn')).join('')+
  (!list.length?'<p>No events in this window.</p>':'')+
  `<hr><form id="goTime" class="line"><label class="fill">Time in seconds<input type="number" id="timeField" min="${moment(book,earliest(book))}" max="${moment(book,book.t)}" value="${moment(book,browse.t)}" step="any" required></label><button class="primary"><span class="face">Go</span></button></form>`)
@@ -2859,7 +3021,7 @@ function eventOptions(){
  return '<div class="line optionLine">'+control('fitReplay','Refit view','fit','Refit','secondary')+
  control('rateAlt','Change replay speed','',browse.rate+'x','secondary')+
  (book.t-earliest(book)>480?control('fineAlt','Timeline zoom','',browse.window?'Full time':'Zoom 2 s','secondary'):'')+'</div>'+
- (prior?'<p class="legend">Current · solid<br>'+esc(prior.tag)+' · dotted</p><div class="line optionLine">'+control('showAlt','Compare previous path','compare','Compare')+
+ (prior?'<div class="line optionLine">'+control('showAlt','Compare previous path','compare','Compare')+
  (alignable()?control('matchPass','Align closest passes','',prior.offset?'Equal time':'Align passes','secondary'):'')+'</div>':'')
 }
 function wireOptions(){
@@ -2875,8 +3037,8 @@ function wireOptions(){
 }
 function branchChooser(){
  haltSeek(browse.t,browse.seq)
- popup('Edit from here',`<p>Choose a body or add a ${esc(presetOf(kind).label)} at ${moment(book,browse.t)} s. Start a branch to keep this change. Undo returns to your old live state.</p>`+
- row('branchNew','New launch','plus')+sim.bodies.map(b=>control('branch'+b.id,title(b),'',globe(b.kind,26)+'<span class="fill">'+esc(title(b))+'</span><code>#'+b.id+'</code>','rowBtn')).join(''))
+ popup('Edit at '+moment(book,browse.t)+' s',
+ row('branchNew','Launch '+presetOf(kind).label,'plus')+sim.bodies.map(b=>control('branch'+b.id,title(b),'',globe(b.kind,26)+'<span class="fill">'+esc(title(b))+'</span><code>#'+b.id+'</code>','rowBtn')).join(''))
  $('branchNew').disabled=sim.bodies.length>=72
  bind('branchNew',()=>{shut();branchDraft()})
  for(let b of sim.bodies)bind('branch'+b.id,()=>{shut();branchDraft(b.id)})
@@ -2900,14 +3062,14 @@ function toggleReplay(){
 function compareStrip(){
  if(!prior||!challenge)return
  let l=challenge
- let entry=(label,value,summary,old)=>'<div><small class="'+(old?'muted':'')+'">'+label+' · '+inputLabel(value,l.key)+' u/s</small><b>'+esc(summary?.result||'In progress')+'</b></div>'
+ let entry=(label,value,summary,old)=>'<div class="reading'+(old?' past':'')+'"><i aria-hidden="true"></i><span>'+label+'</span><code>'+esc(summary?.result||inputLabel(value,l.key)+' u/s')+'</code></div>'
  let part=$('compareRead')
  if(!part){
   dockTime.insertAdjacentHTML('afterend','<div class="ui" id="compareRead"></div>');part=$('compareRead')
  }
  part.hidden=!prior.visible
  if(part.hidden)return
- part.innerHTML=entry('Current',l.value,l.summary,false)+entry('Previous',l.previous?.value??l.value,l.previous,true)+(alignable()?control('linkPass','Align closest passes','',prior.offset?'Equal time':'Align passes','secondary'):'')
+ part.innerHTML=entry('Current',l.value,l.summary,false)+entry('Previous',l.previous?.value??l.value,l.previous,true)+(alignable()?control('linkPass',prior.offset?'Compare at equal times':'Align closest passes','',prior.offset?'Equal time':'Align passes','secondary'):'')
  if($('linkPass'))bind('linkPass',alignPrior)
 }
 function alignPrior(){
@@ -2955,8 +3117,8 @@ function updateHistory(){
  $('cursorTime').textContent=moment(book,x)+' s'
  let e=book.events.findLast(e=>e.t===x&&e.seq<=r.seq)
  let ended=prior&&x+prior.offset>prior.end
- let note=prior?.visible?(prior.offset?'Aligned passes':ended?prior.tag+' ended':'Dotted · '+prior.tag):''
- $('passNote').textContent=!book.t?'History starts here':e?e.caption+(note?' · '+note:''):note||'Tick '+x
+ let note=prior?.visible?(prior.offset?'Passes aligned':ended?'Previous path ended':''):''
+ $('passNote').textContent=!book.t?'No recording yet':e&&e.kind!=='start'?(e.kind==='pass'?'Closest pass':e.caption):note
  $('historyEnd').firstChild.textContent=(a===earliest(book)&&a?'Earliest · ':'')+moment(book,a)+' s'
  $('historyEnd').lastChild.textContent=moment(book,b)+' s'
  $('runTime').classList.toggle('stopped',!r.playing)
@@ -2975,16 +3137,16 @@ function unmountHistory(){
 
 
 const experiments={
- close:{title:'Closest Pass',goal:'Skim the giant without touching it.',detail:'Minimise the gap between the comet and giant. Both must survive for 18 seconds. Change the comet’s horizontal velocity in steps of 0.01 u/s.',tip:'Try a slightly lower horizontal velocity.'},
- orbit:{title:'First Orbit',goal:'Complete one turn in 24 seconds.',detail:'Launch from 168 u away. We measure the angle around the moving star at every tick until you make one full turn. Contact ends the attempt.',tip:'A lower launch speed can shorten the orbit.'},
- gain:{title:'Slingshot',goal:'Gain 6.00 ± 0.25 u/s on the flyby.',detail:'We measure comet speed relative to the star on the way in and out at 400 u from the star. Exit minus entry must be 5.750 to 6.250 u/s. Survive for 18 seconds.',tip:'Adjust horizontal velocity to bring the gain closer to 6.'}
+ close:{title:'Closest Pass',goal:'Pass as close as possible without touching.',detail:'Minimize the gap between surfaces. Both bodies must survive for 18 seconds.'},
+ orbit:{title:'First Orbit',goal:'Complete one orbit within 24 seconds.',detail:'Launch 168 u from the star. The planet must make one full turn around the moving star within 24 seconds.'},
+ gain:{title:'Slingshot',goal:'Gain 5.75 to 6.25 u/s.',detail:'Speed is measured relative to the star at 400 u on the way in and out. Gain 5.75 to 6.25 u/s and survive 18 seconds.'}
 }
 const bests={},isOrbit=()=>challenge?.key==='orbit',labTime=()=>isOrbit()?5760:4320,labSpec=()=>experiments[challenge.key],inputLabel=(v,k)=>k==='orbit'?String(v):((v>0?'+':'')+(v/100).toFixed(2))
 function gallery(){
  if(freeCopy){returnAttempt();return}
  if(page)closePanel(false)
  if(draft||drag)return
- popup('Experiments','<p>Change one starting value. Watch the outcome, then rewind and try again. Your sandbox stays here.</p><div class="cards">'+Object.entries(experiments).map(([key,s],i)=>control('card'+key,s.title,'',`<canvas width="520" height="268" id="cover${i}"></canvas><span class="lesson"><span class="eyebrow">0${i+1} &nbsp; / &nbsp; ${key==='orbit'?24:18} s</span><strong>${s.title} ${icon('arrow')}</strong><span>${s.goal}</span></span>`,'lessonBtn')).join('')+'</div>','gallery')
+ popup('Experiments','<div class="cards">'+Object.entries(experiments).map(([key,s],i)=>control('card'+key,s.title+'. '+s.goal,'',`<canvas width="520" height="268" id="cover${i}" aria-hidden="true"></canvas><span class="lesson"><strong>${s.title}</strong><span>${s.goal}</span></span>${icon('arrow')}`,'lessonBtn')).join('')+'</div>','gallery')
  Object.keys(experiments).forEach((key,i)=>{
   bind('card'+key,()=>{shut();enterLab(key)})
   let g=$('cover'+i).getContext('2d');g.scale(2,2)
@@ -3047,7 +3209,13 @@ function returnAttempt(){
  let f=freeCopy;freeCopy=null;challenge=f.l;reinstate(f.live);document.body.classList.add('inLab');sync();refreshDeck()
 }
 function labInfo(){
- popup(labSpec().title,`<p>${labSpec().detail}</p><p>Tap a body to inspect it. Drag the sky to pan or pinch to zoom. Replays never affect the result.</p>`+
+ let l=challenge,best=bests[l.key],d=l.data
+ let values=[['Attempt',String(l.count)],[isOrbit()?'Launch speed':'Horizontal change',inputLabel(l.value,l.key)+' u/s']]
+ if(l.key==='gain'&&d.entry!=null)values.push(['Entry speed',d.entry.toFixed(4)+' u/s'])
+ if(l.key==='gain'&&d.exit!=null)values.push(['Exit speed',d.exit.toFixed(4)+' u/s'])
+ if(l.previous)values.push(['Previous',l.previous.result])
+ if(best)values.push(['Session best',best.result],['Best setting',inputLabel(best.value,l.key)+' u/s'])
+ popup(labSpec().title,`<p>${labSpec().detail}</p><div class="metrics">${metrics(values)}</div><hr>`+
  row('sandboxCopy','Explore an unscored copy','branch')+row('centreLab','Refit camera','fit')+row('changeLab','All experiments','flask')+row('goBack','Return to sandbox','return'))
  bind('sandboxCopy',explore);bind('centreLab',()=>{shut();fitLab()})
  bind('changeLab',()=>{shut();exitLab();gallery()});bind('goBack',exitLab)
@@ -3112,8 +3280,8 @@ function scoreStep(ev){
 const gapText=v=>v<.001?'<0.001 u':v.toFixed(3)+' u'
 function finishLab(reason,at){
  let l=challenge,d=l.data,k=l.key,good=['pass','target','orbit'].includes(reason),contact=reason==='contact'
- let result=contact?'Contact at '+seconds(at)+' s':reason==='invalid'?'Incomplete attempt':k==='close'?gapText(d.gap)+' clearance':k==='orbit'?good?'One turn in '+seconds(at)+' s':(d.turn/(Math.PI*2)).toFixed(3)+' turns in 24 s':(d.gain>0?'+':'')+d.gain.toFixed(4)+' u/s'
- let note=contact?(k==='orbit'?'The rocky body merged. Increase launch speed.':'The comet merged. Increase horizontal velocity.') :reason==='invalid'?'A required measurement is missing.':k==='close'?'Closest at '+seconds(at)+' s. '+(d.gap<.1?'Less than a tenth of a unit to spare.':labSpec().tip):k==='orbit'?good?'One revolution around the moving star.':'Time ran out. '+labSpec().tip:`In ${d.entry.toFixed(3)} · Out ${d.exit.toFixed(3)} u/s. `+(good?'Inside the target band.':reason==='high'?'Above 6.250. Increase the offset.':'Below 5.750. Reduce the offset.')
+ let result=contact?'Collision at '+fmt(at/240,4)+' s':reason==='invalid'?'Incomplete run':k==='close'?gapText(d.gap)+' gap':k==='orbit'?good?'One orbit in '+fmt(at/240,4)+' s':(d.turn/(Math.PI*2)).toFixed(3)+' turns in 24 s':(d.gain>0?'+':'')+d.gain.toFixed(4)+' u/s'
+ let note=contact?'':reason==='invalid'?'Missing data':k==='close'?fmt(at/240,4)+' s':k==='orbit'?'':reason==='target'?'On target':reason==='high'?'Above target':'Below target'
  let score=k==='close'?d.gap:k==='gain'?Math.abs(d.gain-6):at
  if(good&&(!bests[k]||score<bests[k].score))bests[k]={score,result,value:l.value}
  l.phase='result';l.summary={reason,at,good,result,note,value:l.value,score:good?score:null}
@@ -3130,7 +3298,7 @@ function finishLab(reason,at){
   }else{cam='System';pair=[];follow=null}
  }else if(k==='close'){cam='Encounter';pair=[3,2];follow=null}
  else {cam='System';pair=[];follow=null}
- refreshDeck();sync();announce(result+'. '+note)
+ refreshDeck();sync();announce(note?result+', '+note:result)
 }
 
 
@@ -3140,19 +3308,20 @@ function refreshDeck(){
  let l=challenge,s=labSpec(),orbit=isOrbit(),a=orbit?10:-100,b=orbit?120:300,m=orbit?1:100
  let setup=l.phase==='setup',run=l.phase==='run',k=l.key
  let old=document.activeElement?.id
- labTop.innerHTML=`<div class="bar">${control('leaveLab','Return to sandbox','return','<span>Sandbox</span>')}</div><div class="runName"><span class="eyebrow">Attempt ${String(l.count).padStart(2,'0')}</span><b>${s.title}</b></div><div class="bar">${ico('labMenu','About this experiment','help')}</div>`
+ labTop.innerHTML=`<div class="bar">${control('leaveLab','Return to sandbox','return','<span>Sandbox</span>')}</div><div class="runName"><b>${s.title}</b></div><div class="bar">${ico('labMenu','About this experiment','help')}</div>`
  bind('leaveLab',exitLab);bind('labMenu',labInfo)
  labBar.className='ui '+l.phase
  let compare=prior?control('compareLab','Compare previous attempt','compare','<span>Compare</span>'):''
  if(setup){
-  labBar.innerHTML=`<div class="goal"><strong>${s.goal}</strong><small>${orbit?'Launch speed':'Comet horizontal velocity offset'} · u/s</small></div>
-  <div class="knob">${[-10,-1,0,1,10].map(v=>!v?`<input type="number" id="velocity" aria-label="${orbit?'Launch speed':'Horizontal velocity offset'} in units per second" step="${1/m}" min="${a/m}" max="${b/m}" required>`:control('adj'+v,(v>0?'Increase':'Decrease')+' by '+Math.abs(v/m)+' u/s','',inputLabel(v,k).replace(/^(\d)/,'+$1'),'secondary')).join('')}${ico('defaultLaunch','Reset starting value','reset')}</div>
-  <input type="range" id="velRange" min="${a}" max="${b}" step="1" aria-label="Starting value"><div class="line spread"><small id="valueHint"></small><span class="line">${l.past?control('cancelTry','Cancel') : ''}${control('startLab','Start attempt','play','Start attempt','primary')}</span></div>`
+  labBar.innerHTML=`<div class="goal line spread"><label for="velocity">${orbit?'Launch speed':'Horizontal velocity change'}</label><code>u/s</code></div>
+  <div class="knob">${[-10,-1,0,1,10].map(v=>!v?`<input type="number" id="velocity" aria-describedby="valueHint" aria-label="${orbit?'Launch speed':'Horizontal velocity offset'} in units per second" step="${1/m}" min="${a/m}" max="${b/m}" required>`:control('adj'+v,(v>0?'Increase':'Decrease')+' by '+Math.abs(v/m)+' u/s','',inputLabel(v,k).replace(/^(\d)/,'+$1'),'secondary')).join('')}${ico('defaultLaunch','Reset starting value','reset')}</div>
+  <input type="range" id="velRange" min="${a}" max="${b}" step="1" aria-label="Starting value"><div class="line spread"><small id="valueHint" role="status"></small><span class="line">${l.past?control('cancelTry','Cancel') : ''}${control('startLab','Start attempt','play','Launch','primary')}</span></div>`
   let v=$('velocity'),bar=$('velRange')
   function change(n,typing=false){
    let valid=!typing||Number.isFinite(n)&&n>=a&&n<=b&&Math.abs(n-Math.round(n))<1e-7
    $('startLab').disabled=!valid;v.setAttribute('aria-invalid',!valid)
-   $('valueHint').textContent=valid?(l.previous?'Last · '+l.previous.result:orbit?'10 to 120 u/s':'−1.00 to +3.00 u/s'):`Use ${a/m} to ${b/m} in steps of ${1/m}.`
+   $('valueHint').textContent=valid?(l.previous?'Previous '+inputLabel(l.previous.value,k)+' u/s':orbit?'10 to 120':'−1.00 to +3.00'):`Use ${a/m} to ${b/m} in steps of ${1/m}.`
+   $('valueHint').classList.toggle('error',!valid)
    if(!valid)return
    l.value=clamp(Math.round(n),a,b);bar.value=l.value;bar.setAttribute('aria-valuetext',inputLabel(l.value,k)+' u/s')
    bar.style.setProperty('--fill',100*(l.value-a)/(b-a)+'%')
@@ -3173,12 +3342,9 @@ function refreshDeck(){
   if(!orbit)bind('slow',()=>{l.slow=!l.slow;if(l.slow)speed=1;labRead()})
   bind('refocus',fitLab);bind('repeat',repeatLab);bind('reviewRun',()=>openHistory());labRead()
  }else{
-  let p=l.summary,best=bests[k],jump=p.reason==='contact'?'View contact':k==='close'?'View pass':k==='gain'?'View exit':'Replay'
-  labBar.innerHTML=`<div class="line spread"><span class="eyebrow">${p.good?'Completed':p.reason==='contact'?'Merger · No score':k==='gain'?'Outside target':'Time expired'}</span><code>${inputLabel(l.value,k)} u/s</code></div>
-  <strong class="outcome">${esc(p.result)}</strong><p>${esc(p.note)}</p>
-  ${l.previous?'<small>Previous · '+esc(l.previous.result)+' ('+inputLabel(l.previous.value,k)+')</small>':''}
-  ${best?'<small>Session best · '+esc(best.result)+' at '+inputLabel(best.value,k)+' u/s</small>':''}
-  <div class="runner">${control('reviewRun',jump,'history',jump,'secondary')}${compare}<span class="flexGap"></span>${control('repeat','Try again','reset','Try again','primary')}</div>`
+  let p=l.summary,best=bests[k],jump=p.reason==='contact'?'View collision':p.reason==='invalid'?'Replay':k==='close'?'View pass':k==='gain'?'View exit':'Replay'
+  labBar.innerHTML=`<div class="outRow"><strong class="outcome">${esc(p.result)}</strong>${p.note?'<span>'+esc(p.note)+'</span>':''}</div>
+  <div class="runner">${control('reviewRun',jump,'history',jump,'secondary')}${compare}<span class="flexGap"></span>${control('repeat','Try again','reset','Retry','primary')}</div>`
   bind('reviewRun',()=>{openHistory(jump==='Replay'?0:p.at);if(jump==='Replay')toggleReplay()});bind('repeat',repeatLab)
  }
  if(prior&&$('compareLab')){bind('compareLab',()=>{if(l.phase==='result'){prior.visible=true;openHistory(Math.max(0,Math.min(l.summary.at,prior.end-1)))}else toggleGhost()});if(l.phase==='run')pressed('compareLab',prior.visible)}
@@ -3189,7 +3355,7 @@ function refreshDeck(){
 }
 function labRead(){
  let l=challenge;if(!l||l.phase!=='run'||browse)return
- let d=l.data,msg=isOrbit()?(d.turn/(Math.PI*2)).toFixed(3)+' turns':l.key==='close'?'Min gap · '+(isFinite(d.gap)?gapText(d.gap):'…'):d.exit?'Gain · '+d.gain.toFixed(4)+' u/s':d.entry?'In · '+d.entry.toFixed(3)+' u/s':'Approaching 400 u'
+ let d=l.data,msg=isOrbit()?(d.turn/(Math.PI*2)).toFixed(3)+' turns':l.key==='close'?'Min gap  '+(isFinite(d.gap)?gapText(d.gap):'…'):d.exit?'Gain  '+d.gain.toFixed(4)+' u/s':d.entry?'Entry  '+d.entry.toFixed(3)+' u/s':'Approaching 400 u'
  $('labReading').textContent=msg;$('labClock').textContent=time.toFixed(2)+' / '+labTime()/240+' s'
  labBar.querySelector('.meter i').style.transform='scaleX('+(book.t/labTime())+')'
  let play=$('labPlay')
@@ -3251,7 +3417,7 @@ function sync(){
  document.body.classList.toggle('aiming',held)
  for(let id of ['actions','rail','zoom','brand','extras','dock'])$(id).inert=held&&!pointers.size
  sky.style.cursor=drag?.pan?'grabbing':pan||browse||challenge?'grab':'crosshair'
- let mode=held?'Aim held':cam==='Follow'?'Following '+(body(follow)?title(body(follow)):''):cam==='Encounter'?'Encounter':cam==='Locked'?'Locked':''
+ let mode=held?'Aiming':cam==='Follow'?'Following':cam==='Encounter'?'Encounter':cam==='Locked'?'Locked':''
  let mk=JSON.stringify([mode,assist,spin,held])
  if(mk!==modeKey){
   modeKey=mk
@@ -3264,9 +3430,10 @@ function sync(){
  let ck=[tapPhase,held,page,!!retry,hint,pan,cam,paused,kind,mobile.matches].join('|')
  if(ck!==contextKey){
   contextKey=ck
-  let message=pan?'Drag to pan · M to exit':hint?'Drag to launch · Select a body to inspect':''
+  let message=pan?'<div class="floatbar">'+B('endPan','Exit pan mode','pan','Pan'+icon('close'))+'</div>':''
   $('context').innerHTML=page?'':tapPhase?'<div class="floatbar">'+B('tapCancel','Cancel','close')+(tapPhase===1?'Tap the origin':tapPhase===2?'Tap the target':'')+(tapPhase===3?B('rev','Reverse','reverse')+B('fine','Edit','pencil','Edit')+B('doLaunch','Confirm','check','Confirm','primary'):'<span style="width:12px"></span>')+'</div>':held?'':retry?'<div class="floatbar">'+B('followNew','Follow','aim','Follow')+B('retry','Retry launch','reset','Retry launch')+B('forget','Dismiss','close')+'</div>':message
   if(mobile.matches&&!page&&!held&&!tapPhase)$('context').insertAdjacentHTML('beforeend','<span id="mobileTime" class="timeTag"></span>')
+  if($('endPan'))bind('endPan',togglePan)
   if($('tapCancel'))bind('tapCancel',cancelAll)
   if($('fine')){bind('fine',()=>{tapPhase=0;form()});bind('rev',()=>tweak('r'));bind('doLaunch',()=>{tapPhase=0;commit()})}
   if($('retry')){bind('retry',again);bind('followNew',()=>{if(body(retry.id))setCamera('Follow',retry.id);else notify('This body is no longer available.')});bind('forget',()=>{retry=null;sync()})}
@@ -3333,7 +3500,7 @@ sky.onpointerdown=e=>{
  if(makeDraft(p.x,p.y,b)){drag={x,y,b,touch,moved:false};sync()}else pointers.clear()
 }
 sky.onpointermove=e=>{
- if(!drag||!pointers.has(e.pointerId)){if(e.pointerType!=='touch')hover={x:e.x,y:e.y};return}
+ if(!drag||!pointers.has(e.pointerId)){if(e.pointerType!=='touch')hover={x:e.x,y:e.y};else hover=null;return}
  pointers.set(e.pointerId,e)
  if(drag.tap)return
  if(drag.pinch){
@@ -3356,7 +3523,7 @@ sky.onpointerup=e=>{
 }
 sky.onpointercancel=()=>{if(drag)cancelAll()}
 sky.onlostpointercapture=e=>{if(pointers.has(e.pointerId))cancelAll()}
-sky.onpointerleave=()=>hover=null
+sky.onpointerleave=()=>{hover=null;lastPaint=''}
 sky.onwheel=e=>{if(browse&&!draft)browse.manual=true;e.preventDefault();if(page&&page!=='inspect')return;if(draft){if(page!=='form')tweak(e.deltaY<0?'ArrowUp':'ArrowDown')}else zoomBy(Math.exp(-e.deltaY*.001),e.x,e.y)}
 $('shade').onpointerdown=e=>{e.preventDefault();closePanel()}
 document.addEventListener('pointerdown',e=>{
