@@ -1,8 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { OrbitSim } from "@/components/orbit/OrbitSim";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  return <OrbitSim />;
+  return (
+    <iframe
+      title="Orbital gravity sandbox"
+      src="/orbital.html"
+      style={{
+        position: "fixed",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        border: 0,
+        background: "#090b10",
+      }}
+    />
+  );
 }
